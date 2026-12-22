@@ -24,14 +24,14 @@ const registerUser=asyncHandler(async(req,res)=>{
     ){
         throw new apiError(400,"All fields are required")
     }
-    User.findOne({
+    const existedUser = await User.findOne({
         $or: [{ username },{ email }]
     })
     if(existedUser){
         throw new apiError(409,"user with email or username already exists")
     }
-    const avatarLocalPath = req.files?.avatar[0]?.path;
-    const coverImageLocalPath = req.files?.coverImage[0]?.path;
+    const avatarLocalPath = req.files?.avatar?.[0]?.path;
+    const coverImageLocalPath = req.files?.coverImage?.[0]?.path;
     if(!avatarLocalPath){
         throw new apiError(400,"Avatar file is required")
     }
@@ -50,7 +50,7 @@ const registerUser=asyncHandler(async(req,res)=>{
         username: username.toLowerCase()
     })    
     const createdUser = await User.findById(user._id).select(
-        "-passsword -refreshToken"
+        "-password -refreshToken"
     )
     if(!createdUser){
         throw new apiError(500,"Something went wrong while registering a user")

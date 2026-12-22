@@ -7,10 +7,10 @@ router.route("/register").post(
     upload.fields([
         {
             name: "avatar",
-            maxcount: 1
+            maxCount: 1
         }, {        
             name: "coverImage",
-            maxcounts: 1
+            maxCount: 1
         }
     ]),
     registerUser
