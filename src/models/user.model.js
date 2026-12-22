@@ -51,9 +51,11 @@ userSchema.pre("save",async function (){
     if(!this.isModified("password")) return;
     this.password = await bcrypt.hash(this.password,10)
 })
+// this.password → the hashed password saved in MongoDB for that user 
 userSchema.methods.isPasswordCorrect = async function(password){
-    return await bcrypt.compare(password, this.password)
+    return await bcrypt.compare(password, this.password) // waits forr bcrypt
 }
+// generate tokens
 userSchema.methods.generateAccessToken=function(){
     return jwt.sign(
         {
