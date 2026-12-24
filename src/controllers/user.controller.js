@@ -4,6 +4,7 @@ import {User} from "../models/user.model.js"
 import {uploadOnCloudinary} from "../utils/cloudinary.js"
 import {apiResponse} from "../utils/apiResponse.js"
 import jwt from "jsonwebtoken"
+import mongoose from "mongoose"
 const generateAccessAndRefreshTokens = async(userId)=>{
     try{
         const user = await User.findById(userId)
@@ -125,7 +126,7 @@ const logoutUser = asyncHandler(async(req,res)=>{
         req.user._id,
         {
             $set:{
-                refreshToken: undefined
+                refreshToken: 1 //this removes the field from document 
             }
         },
         {
@@ -319,7 +320,7 @@ const getUserChannelProfile = asyncHandler(async(req,res)=>{
                 username: 1,
                 subscribersCount: 1,
                 channelsSubscribedToCount: 1,
-                isSubscribed,
+                isSubscribed: 1,
                 avatar: 1,
                 coverImage: 1,
                 email: 1
@@ -345,7 +346,7 @@ const getWatchHistory = asyncHandler(async(req,res)=>{
         },
         {
             $lookup: {
-                from: "vidoes",
+                from: "videos",
                 localField: "watchHistory",
                 foreignField: "_id",
                 as: "watchHistory",
@@ -363,16 +364,16 @@ const getWatchHistory = asyncHandler(async(req,res)=>{
                                         username: 1,
                                         avatar: 1
                                     }
-                                },
-                                {
-                                    $addFields:{
-                                        owner:{
-                                            $first:"$owner"
-                                        }
-                                    }
                                 }
 
                             ]
+                        }
+                    },
+                    {
+                        $addFields:{
+                            owner:{
+                                $first:"$owner"
+                            }
                         }
                     }
                 ]
