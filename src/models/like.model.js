@@ -20,7 +20,7 @@ const likeSchema = new Schema(
         }
     },
     {
-        timestamp: true
+        timestamps: true
     }
 )
 
