@@ -1,7 +1,7 @@
 {
-  "name": "backend-project",
+  "name": "videotube-backend",
   "version": "1.0.0",
-  "description": "backend at chai aur code channel - youtube",
+  "description": "RESTful backend API for VideoTube built with Node.js, Express, and MongoDB",
   "keywords": [
     "javascript",
     "backend"
